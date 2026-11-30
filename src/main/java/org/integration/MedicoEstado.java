@@ -1,9 +1,11 @@
-package org.example;
-
-import org.state.Medico;
+package org.integration;
 
 public abstract class MedicoEstado {
     public abstract String getEstado();
+
+    public boolean receberNotificacao() {
+        return false;
+    }
 
     public boolean contratar(Medico medico) {
         return false;

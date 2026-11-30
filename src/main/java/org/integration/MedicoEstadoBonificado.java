@@ -1,4 +1,4 @@
-package org.example;
+package org.integration;
 
 public class MedicoEstadoBonificado extends MedicoEstado {
     private MedicoEstadoBonificado() {};
@@ -9,8 +9,22 @@ public class MedicoEstadoBonificado extends MedicoEstado {
         return "Bonificado";
     }
 
+    public boolean receberNotificacao() {
+        return true;
+    }
+
     public boolean contratar(Medico medico) {
         medico.setEstado(MedicoEstadoContratado.getInstance());
+        return true;
+    }
+
+    public boolean denunciar(Medico medico) {
+        medico.setEstado(MedicoEstadoDenunciado.getInstance());
+        return true;
+    }
+
+    public boolean transferir(Medico medico) {
+        medico.setEstado(MedicoEstadoTransferido.getInstance());
         return true;
     }
 }

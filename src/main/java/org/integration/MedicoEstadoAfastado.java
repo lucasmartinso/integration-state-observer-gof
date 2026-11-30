@@ -1,4 +1,4 @@
-package org.example;
+package org.integration;
 
 public class MedicoEstadoAfastado extends MedicoEstado {
     private MedicoEstadoAfastado() {};
@@ -11,6 +11,11 @@ public class MedicoEstadoAfastado extends MedicoEstado {
 
     public boolean contratar(Medico medico) {
         medico.setEstado(MedicoEstadoContratado.getInstance());
+        return true;
+    }
+
+    public boolean demitir(Medico medico) {
+        medico.setEstado(MedicoEstadoDemitido.getInstance());
         return true;
     }
 }
